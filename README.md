@@ -151,9 +151,9 @@ Days loaded: 2026-12-03 and 2026-12-04, 100 records per page, at most 5 pages pe
 | Resource | API pages | Records received | Bronze rows | Silver current rows |
 |---|---|---|---|---|
 | Patient | 10| 1000| 1000| 1000|
-| Encounter | | | | |
-| Observation | | | | |
-| Condition | | | | |
+| Encounter |7 |656 | 656| 582|
+| Observation | 10| 988|988 |988 |
+| Condition | 7| 645|645 |645 |
 
 - Running the Bronze and Silver loads a second time added 0 rows: **TODO confirm**.
 - The Job ran all 10 tasks successfully: **TODO add the run time**.

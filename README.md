@@ -150,7 +150,7 @@ Days loaded: 2026-12-03 and 2026-12-04, 100 records per page, at most 5 pages pe
 
 | Resource | API pages | Records received | Bronze rows | Silver current rows |
 |---|---|---|---|---|
-| Patient | | | | |
+| Patient | 10| 1000| 1000| 1000|
 | Encounter | | | | |
 | Observation | | | | |
 | Condition | | | | |

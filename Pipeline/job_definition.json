@@ -1,0 +1,206 @@
+{
+  "email_notifications": {},
+  "format": "MULTI_TASK",
+  "max_concurrent_runs": 1,
+  "name": "fhir_xml_medallion_pipeline",
+  "queue": {
+    "enabled": true
+  },
+  "tags": {
+    "project": "fhir_assignment_xml"
+  },
+  "tasks": [
+    {
+      "disabled": false,
+      "email_notifications": {},
+      "notebook_task": {
+        "notebook_path": "/Users/garikipati.sivaganesh@gmail.com/fhir_assignment_xml/02_land_raw",
+        "source": "WORKSPACE"
+      },
+      "run_if": "ALL_SUCCESS",
+      "task_key": "land_raw",
+      "timeout_seconds": 1800
+    },
+    {
+      "depends_on": [
+        {
+          "task_key": "land_raw"
+        }
+      ],
+      "disabled": false,
+      "email_notifications": {},
+      "notebook_task": {
+        "base_parameters": {
+          "resource_type": "Patient",
+          "pipeline_run_id": "{{job.run_id}}"
+        },
+        "notebook_path": "/Users/garikipati.sivaganesh@gmail.com/fhir_assignment_xml/03_bronze_load",
+        "source": "WORKSPACE"
+      },
+      "run_if": "ALL_SUCCESS",
+      "task_key": "bronze_Patient",
+      "timeout_seconds": 1800
+    },
+    {
+      "depends_on": [
+        {
+          "task_key": "bronze_Patient"
+        }
+      ],
+      "disabled": false,
+      "email_notifications": {},
+      "notebook_task": {
+        "base_parameters": {
+          "resource_type": "Encounter",
+          "pipeline_run_id": "{{job.run_id}}"
+        },
+        "notebook_path": "/Users/garikipati.sivaganesh@gmail.com/fhir_assignment_xml/03_bronze_load",
+        "source": "WORKSPACE"
+      },
+      "run_if": "ALL_SUCCESS",
+      "task_key": "bronze_Encounter",
+      "timeout_seconds": 1800
+    },
+    {
+      "depends_on": [
+        {
+          "task_key": "bronze_Encounter"
+        }
+      ],
+      "disabled": false,
+      "email_notifications": {},
+      "notebook_task": {
+        "base_parameters": {
+          "resource_type": "Observation",
+          "pipeline_run_id": "{{job.run_id}}"
+        },
+        "notebook_path": "/Users/garikipati.sivaganesh@gmail.com/fhir_assignment_xml/03_bronze_load",
+        "source": "WORKSPACE"
+      },
+      "run_if": "ALL_SUCCESS",
+      "task_key": "bronze_Observation",
+      "timeout_seconds": 1800
+    },
+    {
+      "depends_on": [
+        {
+          "task_key": "bronze_Observation"
+        }
+      ],
+      "disabled": false,
+      "email_notifications": {},
+      "notebook_task": {
+        "base_parameters": {
+          "resource_type": "Condition",
+          "pipeline_run_id": "{{job.run_id}}"
+        },
+        "notebook_path": "/Users/garikipati.sivaganesh@gmail.com/fhir_assignment_xml/03_bronze_load",
+        "source": "WORKSPACE"
+      },
+      "run_if": "ALL_SUCCESS",
+      "task_key": "bronze_Condition",
+      "timeout_seconds": 1800
+    },
+    {
+      "depends_on": [
+        {
+          "task_key": "bronze_Condition"
+        }
+      ],
+      "disabled": false,
+      "email_notifications": {},
+      "notebook_task": {
+        "base_parameters": {
+          "resource_type": "Patient",
+          "pipeline_run_id": "{{job.run_id}}"
+        },
+        "notebook_path": "/Users/garikipati.sivaganesh@gmail.com/fhir_assignment_xml/04_silver_build",
+        "source": "WORKSPACE"
+      },
+      "run_if": "ALL_SUCCESS",
+      "task_key": "silver_Patient",
+      "timeout_seconds": 1800
+    },
+    {
+      "depends_on": [
+        {
+          "task_key": "silver_Patient"
+        }
+      ],
+      "disabled": false,
+      "email_notifications": {},
+      "notebook_task": {
+        "base_parameters": {
+          "resource_type": "Encounter",
+          "pipeline_run_id": "{{job.run_id}}"
+        },
+        "notebook_path": "/Users/garikipati.sivaganesh@gmail.com/fhir_assignment_xml/04_silver_build",
+        "source": "WORKSPACE"
+      },
+      "run_if": "ALL_SUCCESS",
+      "task_key": "silver_Encounter",
+      "timeout_seconds": 1800
+    },
+    {
+      "depends_on": [
+        {
+          "task_key": "silver_Encounter"
+        }
+      ],
+      "disabled": false,
+      "email_notifications": {},
+      "notebook_task": {
+        "base_parameters": {
+          "resource_type": "Observation",
+          "pipeline_run_id": "{{job.run_id}}"
+        },
+        "notebook_path": "/Users/garikipati.sivaganesh@gmail.com/fhir_assignment_xml/04_silver_build",
+        "source": "WORKSPACE"
+      },
+      "run_if": "ALL_SUCCESS",
+      "task_key": "silver_Observation",
+      "timeout_seconds": 1800
+    },
+    {
+      "depends_on": [
+        {
+          "task_key": "silver_Observation"
+        }
+      ],
+      "disabled": false,
+      "email_notifications": {},
+      "notebook_task": {
+        "base_parameters": {
+          "resource_type": "Condition",
+          "pipeline_run_id": "{{job.run_id}}"
+        },
+        "notebook_path": "/Users/garikipati.sivaganesh@gmail.com/fhir_assignment_xml/04_silver_build",
+        "source": "WORKSPACE"
+      },
+      "run_if": "ALL_SUCCESS",
+      "task_key": "silver_Condition",
+      "timeout_seconds": 1800
+    },
+    {
+      "depends_on": [
+        {
+          "task_key": "silver_Condition"
+        }
+      ],
+      "disabled": false,
+      "email_notifications": {},
+      "notebook_task": {
+        "base_parameters": {
+          "pipeline_run_id": "{{job.run_id}}"
+        },
+        "notebook_path": "/Users/garikipati.sivaganesh@gmail.com/fhir_assignment_xml/05_gold_views",
+        "source": "WORKSPACE"
+      },
+      "run_if": "ALL_SUCCESS",
+      "task_key": "gold_views",
+      "timeout_seconds": 1800
+    }
+  ],
+  "timeout_seconds": 0,
+  "webhook_notifications": {}
+}
